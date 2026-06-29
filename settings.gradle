@@ -26,5 +26,11 @@ pluginManagement {
     }
 }
 
+includeBuild("../FRC-Kauaibots-Subsystems-WLED") {
+    dependencySubstitution {
+        substitute(module("frc.kauaibots.subsystems:wled")).using(project(":"))
+    }
+}
+
 Properties props = System.getProperties();
 props.setProperty("org.gradle.internal.native.headers.unresolved.dependencies.ignore", "true");

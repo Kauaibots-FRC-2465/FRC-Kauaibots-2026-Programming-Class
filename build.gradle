@@ -73,6 +73,8 @@ dependencies {
 
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.1'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+    implementation 'frc.kauaibots.subsystems:wled'
 }
 
 test {
@@ -94,6 +96,7 @@ jar {
     from('build.gradle') { into 'backup' }
     manifest edu.wpi.first.gradlerio.GradleRIOPlugin.javaManifest(ROBOT_MAIN_CLASS)
     duplicatesStrategy = DuplicatesStrategy.INCLUDE
+    dependsOn gradle.includedBuild("FRC-Kauaibots-Subsystems-WLED").task(":jar")
 }
 
 // Configure jar and deploy tasks
