@@ -6,10 +6,13 @@ package frc.robot;
 
 import static edu.wpi.first.units.Units.*;
 
+import java.io.File;
+
 import com.ctre.phoenix6.swerve.SwerveModule.DriveRequestType;
 import com.ctre.phoenix6.swerve.SwerveRequest;
 
 import edu.wpi.first.math.geometry.Rotation2d;
+import edu.wpi.first.wpilibj.Filesystem;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
@@ -18,6 +21,9 @@ import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine.Direction;
 
 import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.CommandSwerveDrivetrain;
+
+import frc.kauaibots.subsystems.wled.WLEDConfig;
+import frc.kauaibots.subsystems.wled.WLEDSubsystem;
 
 public class RobotContainer {
     private double MaxSpeed = 1.0 * TunerConstants.kSpeedAt12Volts.in(MetersPerSecond); // kSpeedAt12Volts desired top speed
@@ -35,6 +41,21 @@ public class RobotContainer {
     private final CommandXboxController joystick = new CommandXboxController(0);
 
     public final CommandSwerveDrivetrain drivetrain = TunerConstants.createDrivetrain();
+
+    private final WLEDConfig config = new WLEDConfig(
+        "10.24.65.13",  // IP address you assigned to the QuinLED board
+        4048,           // DDP port — leave at 4048 unless you changed it in WLED
+        32,             // width of your LED matrix in pixels (number of columns)
+        16,             // height of your LED matrix in pixels (number of rows)
+        8               // rowsPerPacket — leave at 8 unless you have a reason to change it
+    );
+
+    
+
+    private final WLEDSubsystem wled = new WLEDSubsystem(config);
+
+    private final Command showTeamNumber =
+            wled.showBitmapAsMarquee(Filesystem.getDeployDirectory().getAbsolutePath() + File.separator + "Sprite-0001.bmp");
 
     public RobotContainer() {
         configureBindings();
