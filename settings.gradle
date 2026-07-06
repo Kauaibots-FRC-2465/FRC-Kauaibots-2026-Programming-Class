@@ -32,5 +32,11 @@ includeBuild("../FRC-Kauaibots-Subsystems-WLED") {
     }
 }
 
+includeBuild("../FRC-Kauaibots-Subsystems-MoveAMotor") {
+    dependencySubstitution {
+        substitute(module("frc.kauaibots.subsystems:moveamotor")).using(project(":"))
+    }
+}
+
 Properties props = System.getProperties();
 props.setProperty("org.gradle.internal.native.headers.unresolved.dependencies.ignore", "true");

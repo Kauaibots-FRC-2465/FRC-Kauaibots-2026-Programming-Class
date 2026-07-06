@@ -75,6 +75,7 @@ dependencies {
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 
     implementation 'frc.kauaibots.subsystems:wled'
+    implementation 'frc.kauaibots.subsystems:moveamotor'
 }
 
 test {
@@ -97,6 +98,7 @@ jar {
     manifest edu.wpi.first.gradlerio.GradleRIOPlugin.javaManifest(ROBOT_MAIN_CLASS)
     duplicatesStrategy = DuplicatesStrategy.INCLUDE
     dependsOn gradle.includedBuild("FRC-Kauaibots-Subsystems-WLED").task(":jar")
+    dependsOn gradle.includedBuild("FRC-Kauaibots-Subsystems-MoveAMotor").task(":jar")
 }
 
 // Configure jar and deploy tasks

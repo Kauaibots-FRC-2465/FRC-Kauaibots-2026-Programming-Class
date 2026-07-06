@@ -6,6 +6,9 @@
 		{
 			"name": "FRC-Kauaibots-Subsystems-WLED",
 			"path": "../FRC-Kauaibots-Subsystems-WLED"
+		},
+		{
+			"path": "../FRC-Kauaibots-Subsystems-Lift"
 		}
 	],
 	"settings": {
